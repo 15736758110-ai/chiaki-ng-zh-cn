@@ -12,8 +12,8 @@ import "controls" as C
 DialogView {
     id: dialog
     property alias gridHeight: displayGrid.height
-    title: qsTr("Display Settings")
-    header: qsTr("* Defaults in () to right of value or marked with (Default)")
+    title: qsTr("显示设置")
+    header: qsTr("* 括号内为默认值，标注（默认）的也是默认值")
     buttonVisible: false
 
     Item {
@@ -31,48 +31,48 @@ DialogView {
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Target Primaries:")
+                text: qsTr("目标基色：")
             }
 
             C.ComboBox {
                 firstInFocusChain: true
                 Layout.preferredWidth: 600
-                model: [qsTr("Auto"), qsTr("ITU-R Rec. BT.601 NTSC (Standard Gamut)"), qsTr("ITU-R Rec. BT.601 PAL (Standard Gamut)"), qsTr("ITU-R Rec. BT.709 (Standard Gamut)"), qsTr("ITU-R Rec. BT.470 M (Standard Gamut)"), qsTr("EBU Tech. 3213-E (Standard Gamut)"), qsTr("ITU-R Rec. BT.2020 (Wide Gamut)"), qsTr("Apple RGB (Wide Gamut)"), qsTr("Adobe RGB (Wide Gamut)"), qsTr("ProPhoto RGB (Wide Gamut)"), qsTr("CIE 1931 RGB primaries (Wide Gamut)"), qsTr("DCI-P3 (Wide Gamut)"), qsTr("DCI-P3 with D65 white point (Wide Gamut)"), qsTr("Panasonic V-Gamut (Wide Gamut)"), qsTr("Sony S-Gamut (Wide Gamut)"), qsTr("Traditional film primaries with Illuminant C (Wide Gamut)"), qsTr("ACES Primaries #0 (Wide Gamut)"), qsTr("ACES Primaries #1 (Wide Gamut)")]
+                model: [qsTr("自动"), qsTr("ITU-R Rec. BT.601 NTSC（标准色域）"), qsTr("ITU-R Rec. BT.601 PAL（标准色域）"), qsTr("ITU-R Rec. BT.709（标准色域）"), qsTr("ITU-R Rec. BT.470 M（标准色域）"), qsTr("EBU Tech. 3213-E（标准色域）"), qsTr("ITU-R Rec. BT.2020（广色域）"), qsTr("Apple RGB（广色域）"), qsTr("Adobe RGB（广色域）"), qsTr("ProPhoto RGB（广色域）"), qsTr("CIE 1931 RGB 基色（广色域）"), qsTr("DCI-P3（广色域）"), qsTr("DCI-P3 + D65 白点（广色域）"), qsTr("Panasonic V-Gamut（广色域）"), qsTr("Sony S-Gamut（广色域）"), qsTr("传统胶片基色 + C 光源（广色域）"), qsTr("ACES 基色 #0（广色域）"), qsTr("ACES 基色 #1（广色域）")]
                 currentIndex: Chiaki.settings.displayTargetPrim
                 onActivated: index => Chiaki.settings.displayTargetPrim = index
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("(Auto)")
+                text: qsTr("（自动）")
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Target Transfer Characteristics:")
+                text: qsTr("目标传输特性：")
             }
 
             C.ComboBox {
                 Layout.preferredWidth: 600
-                model: [qsTr("Auto"), qsTr("ITU-R Rec. BT.1886 (SDR)"), qsTr("IEC 61966-2-4 sRGB (SDR)"), qsTr("Linear light content (SDR)"), qsTr("IPure power gamma 1.8 (SDR)"), qsTr("Pure power gamma 2.0 (SDR)"), qsTr("Pure power gamma 2.2 (SDR)"), qsTr("Pure power gamma 2.4 (SDR)"), qsTr("Pure power gamma 2.6 (SDR)"), qsTr("Pure power gamma 2.8 (SDR)"), qsTr("ProPhoto RGB (SDR)"), qsTr("Digital Cinema Distribution Master (SDR)"), qsTr("ITU-R BT.2100 PQ / SMPTE ST2048 (HDR)"), qsTr("ITU-R BT.2100 HLG / ARIB STD-B67 (HDR)"), qsTr("Panasonic V-Log (HDR)"), qsTr("Sony S-Log1 (HDR)"), qsTr("Sony S-Log2 (HDR)")]
+                model: [qsTr("自动"), qsTr("ITU-R Rec. BT.1886（SDR）"), qsTr("IEC 61966-2-4 sRGB（SDR）"), qsTr("线性光内容（SDR）"), qsTr("纯幂律 gamma 1.8（SDR）"), qsTr("纯幂律 gamma 2.0（SDR）"), qsTr("纯幂律 gamma 2.2（SDR）"), qsTr("纯幂律 gamma 2.4（SDR）"), qsTr("纯幂律 gamma 2.6（SDR）"), qsTr("纯幂律 gamma 2.8（SDR）"), qsTr("ProPhoto RGB（SDR）"), qsTr("数字电影发行母版 DCDM（SDR）"), qsTr("ITU-R BT.2100 PQ / SMPTE ST2048（HDR）"), qsTr("ITU-R BT.2100 HLG / ARIB STD-B67（HDR）"), qsTr("Panasonic V-Log（HDR）"), qsTr("Sony S-Log1（HDR）"), qsTr("Sony S-Log2（HDR）")]
                 currentIndex: Chiaki.settings.displayTargetTrc
                 onActivated: index => Chiaki.settings.displayTargetTrc = index
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("(Auto)")
+                text: qsTr("（自动）")
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Target Peak:")
+                text: qsTr("目标峰值亮度：")
             }
 
             C.ComboBox {
                 id: targetPeakChoice
                 Layout.preferredWidth: 400
-                model: [qsTr("Auto"), qsTr("Numeric Value")]
+                model: [qsTr("自动"), qsTr("数值输入")]
                 currentIndex: {
                     if(Chiaki.settings.displayTargetPeak == 0)
                         0;
@@ -89,12 +89,12 @@ DialogView {
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("(Auto)")
+                text: qsTr("（自动）")
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Target Peak Value:")
+                text: qsTr("目标峰值数值：")
                 visible: targetPeakChoice.currentIndex == 1
             }
             
@@ -113,27 +113,27 @@ DialogView {
                         verticalCenter: parent.verticalCenter
                         leftMargin: 10
                     }
-                    text: parent.value + qsTr(" nits")
+                    text: parent.value + qsTr(" 尼特")
                 }
                 visible: targetPeakChoice.currentIndex == 1
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("(1000 nits)")
+                text: qsTr("（1000 尼特）")
                 visible: targetPeakChoice.currentIndex == 1
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Target Contrast:")
+                text: qsTr("目标对比度：")
             }
 
             C.ComboBox {
                 id: targetContrastChoice
                 Layout.preferredWidth: 400
                 lastInFocusChain: currentIndex != 2
-                model: [qsTr("Auto"), qsTr("Infinity"), qsTr("Numeric Value")]
+                model: [qsTr("自动"), qsTr("无限大"), qsTr("数值输入")]
                 currentIndex: {
                     if(Chiaki.settings.displayTargetContrast == -1)
                         1;
@@ -154,12 +154,12 @@ DialogView {
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("(Auto)")
+                text: qsTr("（自动）")
             }
 
             Label {
                 Layout.alignment: Qt.AlignRight
-                text: qsTr("Target Contrast Value:")
+                text: qsTr("目标对比度数值：")
                 visible: targetContrastChoice.currentIndex == 2
             }
             
@@ -187,7 +187,7 @@ DialogView {
             Label {
                 Layout.alignment: Qt.AlignRight
                 visible: targetContrastChoice.currentIndex == 2
-                text: qsTr("(1000)")
+                text: qsTr("（1000）")
             }
         }
     }

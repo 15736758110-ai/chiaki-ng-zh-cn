@@ -185,6 +185,15 @@ jobs:
           cp "${{ github.workspace }}\${{ env.dep_folder }}\bin\spirv-cross-c-shared.dll" chiaki-ng-Win
           windeployqt.exe --no-translations --qmldir=gui\src\qml --release chiaki-ng-Win\chiaki.exe
 
+      - name: Add Qt Chinese translations
+        run: |
+          New-Item -ItemType Directory -Force -Path chiaki-ng-Win\translations | Out-Null
+          $trRoot = "$env:QT_ROOT_DIR\translations"
+          foreach ($f in @("qtbase_zh_CN.qm","qtdeclarative_zh_CN.qm","qtquickcontrols2_zh_CN.qm","qt_zh_CN.qm")) {
+            if (Test-Path "$trRoot\$f") { Copy-Item "$trRoot\$f" chiaki-ng-Win\translations }
+          }
+          Get-ChildItem chiaki-ng-Win\translations
+
       - name: Package chiaki-ng
         run: |
           $CHIAKI_VERSION_MAJOR = (Select-String -Path .\CMakeLists.txt -Pattern 'set\(CHIAKI_VERSION_MAJOR ([0-9]+)\)') | %{$_.Matches.Groups[1].value}

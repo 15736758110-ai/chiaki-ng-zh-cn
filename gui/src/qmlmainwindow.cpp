@@ -168,11 +168,11 @@ public:
         valueFont.setBold(true);
 
         bitrateRow = makeRow(tr("Mbps"), QColor(QStringLiteral("#00a7ff")), titleFont, valueFont, bitrateValue);
-        queueRow = makeRow(tr("queue depth avg"), QColor(QStringLiteral("#90caf9")), titleFont, valueFont, queueDepthValue);
-        pendingRow = makeRow(tr("pending frame age"), QColor(QStringLiteral("#90caf9")), titleFont, valueFont, pendingAgeValue);
-        packetLossRow = makeRow(tr("packet loss"), QColor(QStringLiteral("#ef9a9a")), titleFont, valueFont, packetLossValue);
-        droppedFramesRow = makeRow(tr("dropped frames"), QColor(QStringLiteral("#ef9a9a")), titleFont, valueFont, droppedFramesValue);
-        lostFramesRow = makeRow(tr("lost frames"), QColor(QStringLiteral("#ef9a9a")), titleFont, valueFont, lostFramesValue);
+        queueRow = makeRow(tr("平均队列深度"), QColor(QStringLiteral("#90caf9")), titleFont, valueFont, queueDepthValue);
+        pendingRow = makeRow(tr("待处理帧时长"), QColor(QStringLiteral("#90caf9")), titleFont, valueFont, pendingAgeValue);
+        packetLossRow = makeRow(tr("丢包"), QColor(QStringLiteral("#ef9a9a")), titleFont, valueFont, packetLossValue);
+        droppedFramesRow = makeRow(tr("丢帧"), QColor(QStringLiteral("#ef9a9a")), titleFont, valueFont, droppedFramesValue);
+        lostFramesRow = makeRow(tr("丢失帧"), QColor(QStringLiteral("#ef9a9a")), titleFont, valueFont, lostFramesValue);
 
         outer->addWidget(panel, 0, Qt::AlignRight | Qt::AlignVCenter);
 
@@ -253,7 +253,7 @@ public:
         queueRow->setVisible(true);
         queueDepthValue->setText(QString::number(owner ? owner->queueDepthAverage() : 0.0, 'f', 1));
         pendingRow->setVisible(true);
-        pendingAgeValue->setText(tr("%1 ms").arg((owner ? owner->pendingFrameAge() : 0.0) * 1000.0, 0, 'f', 0));
+        pendingAgeValue->setText(tr("%1 毫秒").arg((owner ? owner->pendingFrameAge() : 0.0) * 1000.0, 0, 'f', 0));
 
         packetLossRow->setVisible(hasSession);
         if (hasSession) {
@@ -4954,7 +4954,7 @@ void QmlMainWindow::init(Settings *settings, bool exit_app_on_stream_exit)
             // The last launch closed before Vulkan showed a frame, which is how a crash inside the
             // Vulkan driver or a third-party Vulkan layer looks; keep OpenGL until switched back
             settings->SetRenderBackend(RenderBackend::OpenGL);
-            fallbackToOpenGL(tr("chiaki-ng closed while starting Vulkan last time, so it now uses OpenGL. "
+            fallbackToOpenGL(tr("上次启动 Vulkan 时 chiaki-ng 异常退出，这次改用 OpenGL。"
                                 "You can switch back under Settings > Video > Renderer Backend."));
             goto renderer_backend_ready;
         }
@@ -6005,9 +6005,9 @@ void QmlMainWindow::createSwapchain()
                 << "surface_renderable=" << surface_renderable;
             if (surface_renderable && failures >= 60 && failure_duration_us >= 3000000) {
                 handleVulkanRendererFallback(
-                    tr("Vulkan renderer stalled"),
-                    tr("The Vulkan surface could not recover. Chiaki-ng will relaunch with OpenGL for this run only."),
-                    tr("Vulkan surface creation failed repeatedly while the window was visible. OpenGL is being used for this launch only."));
+                    tr("Vulkan 渲染器卡住"),
+                    tr("Vulkan 表面无法恢复。本次将以 OpenGL 重启运行。"),
+                    tr("窗口可见时 Vulkan 表面反复创建失败。本次启动改用 OpenGL。"));
             } else {
                 swapchain_recreate_pending.storeRelease(1);
                 QMetaObject::invokeMethod(this, [this]() {
@@ -6403,9 +6403,9 @@ void QmlMainWindow::confirmVulkanStartup()
 void QmlMainWindow::handleVulkanDeviceLost(const QString &reason)
 {
     handleVulkanRendererFallback(
-        tr("Vulkan device lost"),
-        tr("The Vulkan renderer stopped responding. Chiaki-ng will relaunch with OpenGL for this run only.\n\nReason: %1").arg(reason),
-        tr("Vulkan device was lost. OpenGL is being used for this launch only. Reason: %1").arg(reason));
+        tr("Vulkan 设备丢失"),
+        tr("Vulkan 渲染器停止响应。本次将以 OpenGL 重启运行。\n\n原因：%1").arg(reason),
+        tr("Vulkan 设备丢失。本次启动改用 OpenGL。原因：%1").arg(reason));
 }
 
 void QmlMainWindow::handleVulkanRendererFallback(const QString &title, const QString &message, const QString &fallback_reason)
@@ -7012,9 +7012,9 @@ void QmlMainWindow::render()
                 << "surface_renderable=" << surface_renderable;
             if (surface_renderable && failures >= 60 && failure_duration_us >= 3000000) {
                 handleVulkanRendererFallback(
-                    tr("Vulkan renderer stalled"),
-                    tr("The Vulkan swapchain could not recover. Chiaki-ng will relaunch with OpenGL for this run only."),
-                    tr("Vulkan swapchain failed repeatedly while the window was visible. OpenGL is being used for this launch only."));
+                    tr("Vulkan 渲染器卡住"),
+                    tr("Vulkan 交换链无法恢复。本次将以 OpenGL 重启运行。"),
+                    tr("窗口可见时 Vulkan 交换链反复失败。本次启动改用 OpenGL。"));
             } else {
                 swapchain_recreate_pending.storeRelease(1);
                 QMetaObject::invokeMethod(this, [this]() {

@@ -38,6 +38,9 @@ int main(int argc, char *argv[]) { return real_main(argc, argv); }
 #endif
 
 #include <QCommandLineParser>
+#include <QLocale>
+#include <QTranslator>
+#include <QList>
 #include <QMap>
 #include <QSurfaceFormat>
 
@@ -142,6 +145,24 @@ int real_main(int argc, char *argv[])
 	QtWebEngineQuick::initialize();
 #endif
 	QApplication app(argc, argv);
+
+	// 中文界面：程序界面文字已内置为简体中文，这里再补上 Qt 框架自身的中文翻译
+	// （文件选择框按钮、输入框右键菜单等系统级文字），翻译文件放在 exe 同级 translations 目录
+	QLocale::setDefault(QLocale(QLocale::Chinese, QLocale::China));
+	static QList<QTranslator *> qt_framework_translators;
+	const QString qt_tr_dir = QCoreApplication::applicationDirPath() + QStringLiteral("/translations");
+	for(const QString &catalog : {QStringLiteral("qtbase_zh_CN"), QStringLiteral("qtdeclarative_zh_CN"),
+			QStringLiteral("qtquickcontrols2_zh_CN"), QStringLiteral("qt_zh_CN")})
+	{
+		auto *translator = new QTranslator(&app);
+		if(translator->load(catalog, qt_tr_dir))
+		{
+			app.installTranslator(translator);
+			qt_framework_translators.append(translator);
+		}
+		else
+			delete translator;
+	}
 
 #ifdef Q_OS_MACOS
 	QGuiApplication::setWindowIcon(QIcon(":/icons/chiaking_macos.svg"));

@@ -12,8 +12,8 @@ import "controls" as C
 DialogView {
     id: dialog
     property string options_url: ""
-    title: qsTr("Placebo Renderer Settings")
-    header: qsTr("* Defaults in () to right of value or marked with (Default)")
+    title: qsTr("Placebo 渲染器设置")
+    header: qsTr("* 括号内为默认值，标注（默认）的也是默认值")
     buttonVisible: false
     Keys.onPressed: (event) => {
         if (event.modifiers)
@@ -41,42 +41,42 @@ DialogView {
             }
 
             TabButton {
-                text: qsTr("Config")
+                text: qsTr("配置")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Scaling")
+                text: qsTr("缩放")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Deinterlace")
+                text: qsTr("去隔行")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Debanding")
+                text: qsTr("去色带")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Sigmoidization")
+                text: qsTr("S 曲线化")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Color")
+                text: qsTr("色彩")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Peak Detection")
+                text: qsTr("峰值检测")
                 focusPolicy: Qt.NoFocus
             }
 
             TabButton {
-                text: qsTr("Color Mapping")
+                text: qsTr("色彩映射")
                 focusPolicy: Qt.NoFocus
             }
         }
@@ -104,13 +104,13 @@ DialogView {
                     columnSpacing: 20
 
                     Label {
-                        text: qsTr("Libplacebo Renderer Options Details")
+                        text: qsTr("libplacebo 渲染器选项详解")
                         visible: !options_url
                     }
 
                     C.Button {
                         id: openwebpage
-                        text: qsTr("Open Documentation")
+                        text: qsTr("打开文档")
                         onClicked: {
                             options_url = Chiaki.openPlaceboOptionsLink()
                         }
@@ -118,7 +118,7 @@ DialogView {
                     }
 
                     Label {
-                        text: qsTr("Open Documentation in Web Browser with copied URL")
+                        text: qsTr("用已复制的网址在浏览器打开文档")
                         visible: options_url
                     }
 
@@ -132,7 +132,7 @@ DialogView {
 
                     C.Button {
                         id: copyUrl
-                        text: qsTr("Click to Re-Copy URL")
+                        text: qsTr("点击重新复制网址")
                         onClicked: {
                             openurl.selectAll()
                             openurl.copy()
@@ -141,12 +141,12 @@ DialogView {
                     }
 
                     Label {
-                        text: qsTr("Export Render Settings to File")
+                        text: qsTr("导出渲染设置到文件")
                     }
 
                     C.Button {
                         id: exportButton
-                        text: qsTr("Export")
+                        text: qsTr("导出")
                         onClicked: {
                             Chiaki.settings.exportPlaceboSettings();
                         }
@@ -156,13 +156,13 @@ DialogView {
                     }
 
                     Label {
-                        text: qsTr("Import Render Settings from File")
+                        text: qsTr("从文件导入渲染设置")
                     }
 
                     C.Button {
                         id: importButton
                         lastInFocusChain: true
-                        text: qsTr("Import")
+                        text: qsTr("导入")
                         onClicked: {
                             Chiaki.settings.importPlaceboSettings();
                         }
@@ -187,79 +187,79 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Upscaler:")
+                        text: qsTr("放大器：")
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
                         firstInFocusChain: true
-                        model: [qsTr("Custom"), qsTr("Nearest"), qsTr("Bilinear"), qsTr("Oversample"), qsTr("Bicubic"), qsTr("Gaussian"), qsTr("Catmull Rom"), qsTr("Lanczos"), qsTr("EwaLanczos"), qsTr("EwaLanczosSharp"), qsTr("EwaLanczosSharpest"), qsTr("FSR"), qsTr("FSRCNNX x2 8-0-4-1"), qsTr("FSRCNNX x2 16-0-4-1")]
+                        model: [qsTr("自定义"), qsTr("最近邻"), qsTr("双线性"), qsTr("超采样"), qsTr("双三次"), qsTr("高斯"), qsTr("Catmull-Rom"), qsTr("Lanczos"), qsTr("EWA Lanczos"), qsTr("EWA Lanczos 锐利"), qsTr("EWA Lanczos 最锐利"), qsTr("FSR"), qsTr("FSRCNNX x2 8-0-4-1"), qsTr("FSRCNNX x2 16-0-4-1")]
                         currentIndex: Chiaki.settings.placeboUpscaler
                         onActivated: index => Chiaki.settings.placeboUpscaler = index
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(EwaLanczos)")
+                        text: qsTr("（EWA Lanczos）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Plane Upscaler:")
+                        text: qsTr("平面放大器：")
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
                         firstInFocusChain: true
-                        model: [qsTr("Chosen Upscaler"), qsTr("Nearest"), qsTr("Bilinear"), qsTr("Oversample"), qsTr("Bicubic"), qsTr("Gaussian"), qsTr("Catmull Rom"), qsTr("Lanczos"), qsTr("EwaLanczos"), qsTr("EwaLanczosSharp"), qsTr("EwaLanczosSharpest")]
+                        model: [qsTr("使用所选放大器"), qsTr("最近邻"), qsTr("双线性"), qsTr("超采样"), qsTr("双三次"), qsTr("高斯"), qsTr("Catmull-Rom"), qsTr("Lanczos"), qsTr("EWA Lanczos"), qsTr("EWA Lanczos 锐利"), qsTr("EWA Lanczos 最锐利")]
                         currentIndex: Chiaki.settings.placeboPlaneUpscaler
                         onActivated: index => Chiaki.settings.placeboPlaneUpscaler = index
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Chosen Upscaler)")
+                        text: qsTr("（使用所选放大器）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Downscaler:")
+                        text: qsTr("缩小器：")
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
                         firstInFocusChain: true
-                        model: [qsTr("Custom"), qsTr("Box"), qsTr("Hermite"), qsTr("Bilinear"), qsTr("Bicubic"), qsTr("Gaussian"), qsTr("Catmull Rom"), qsTr("Mitchell"), qsTr("Lanczos")]
+                        model: [qsTr("自定义"), qsTr("盒式"), qsTr("Hermite"), qsTr("双线性"), qsTr("双三次"), qsTr("高斯"), qsTr("Catmull-Rom"), qsTr("Mitchell"), qsTr("Lanczos")]
                         currentIndex: Chiaki.settings.placeboDownscaler
                         onActivated: index => Chiaki.settings.placeboDownscaler = index
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Hermite)")
+                        text: qsTr("（Hermite）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Plane Downscaler:")
+                        text: qsTr("平面缩小器：")
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
                         firstInFocusChain: true
-                        model: [qsTr("Chosen Downscaler"), qsTr("Box"), qsTr("Hermite"), qsTr("Bilinear"), qsTr("Bicubic"), qsTr("Gaussian"), qsTr("Catmull Rom"), qsTr("Mitchell"), qsTr("Lanczos")]
+                        model: [qsTr("使用所选缩小器"), qsTr("盒式"), qsTr("Hermite"), qsTr("双线性"), qsTr("双三次"), qsTr("高斯"), qsTr("Catmull-Rom"), qsTr("Mitchell"), qsTr("Lanczos")]
                         currentIndex: Chiaki.settings.placeboPlaneDownscaler
                         onActivated: index => Chiaki.settings.placeboPlaneDownscaler = index
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Chosen Downscaler)")
+                        text: qsTr("（使用所选缩小器）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Anti-ringing Strength:")
+                        text: qsTr("抗振铃强度：")
                     }
 
                     C.Slider {
@@ -282,7 +282,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(0.00)")
+                        text: qsTr("（0.00）")
                     }
                 }
             }
@@ -301,7 +301,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Enable Deinterlace:")
+                        text: qsTr("启用去隔行：")
                     }
 
                     C.CheckBox {
@@ -311,18 +311,18 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(no)")
+                        text: qsTr("（否）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Preset:")
+                        text: qsTr("预设：")
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Default")]
+                        model: [qsTr("默认")]
                         currentIndex: Chiaki.settings.placeboDeinterlacePreset
                         enabled: Chiaki.settings.placeboDeinterlaceEnabled
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
@@ -331,19 +331,19 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Default)")
+                        text: qsTr("（默认）")
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Algorithm:")
+                        text: qsTr("算法：")
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Weave"), qsTr("Bob"), qsTr("Yadif"), qsTr("Bwdif")]
+                        model: [qsTr("编织（Weave）"), qsTr("鲍勃（Bob）"), qsTr("Yadif"), qsTr("Bwdif")]
                         currentIndex: Chiaki.settings.placeboDeinterlaceAlgorithm
                         enabled: Chiaki.settings.placeboDeinterlaceEnabled
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
@@ -352,13 +352,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Yadif)")
+                        text: qsTr("（Yadif）")
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Skip spatial check:")
+                        text: qsTr("跳过空间检查：")
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
                     }
 
@@ -372,7 +372,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(no)")
+                        text: qsTr("（否）")
                         visible: Chiaki.settings.placeboDeinterlaceEnabled
                     }
                 }
@@ -392,11 +392,11 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Deband Enabled:")
+                        text: qsTr("启用去色带：")
                     }
 
                     C.CheckBox {
-                        text: qsTr("Enable Debanding")
+                        text: qsTr("启用去色带")
                         checked: Chiaki.settings.placeboDebandEnabled
                         onToggled: Chiaki.settings.placeboDebandEnabled = checked
                     }
@@ -404,18 +404,18 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Checked)")
+                        text: qsTr("（已勾选）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Deband Preset:")
+                        text: qsTr("去色带预设：")
                         visible: Chiaki.settings.placeboDebandEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Custom"), qsTr("Default")]
+                        model: [qsTr("自定义"), qsTr("默认")]
                         currentIndex: Chiaki.settings.placeboDebandPreset
                         onActivated: index => Chiaki.settings.placeboDebandPreset = index
                         visible: Chiaki.settings.placeboDebandEnabled
@@ -423,13 +423,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Custom)")
+                        text: qsTr("（自定义）")
                         visible: Chiaki.settings.placeboDebandEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Deband Iterations:")
+                        text: qsTr("去色带迭代次数：")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
@@ -454,13 +454,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(1)")
+                        text: qsTr("（1）")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Deband Threshold:")
+                        text: qsTr("去色带阈值：")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
@@ -485,13 +485,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(3.0)")
+                        text: qsTr("（3.0）")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Deband Radius:")
+                        text: qsTr("去色带半径：")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
@@ -516,13 +516,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(16.0)")
+                        text: qsTr("（16.0）")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Deband Grain:")
+                        text: qsTr("去色带颗粒：")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
 
@@ -547,7 +547,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(4.0)")
+                        text: qsTr("（4.0）")
                         visible: Chiaki.settings.placeboDebandEnabled && (Chiaki.settings.placeboDebandPreset == 0)
                     }
                 }
@@ -567,29 +567,29 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Sigmoidization Enabled:")
+                        text: qsTr("启用 S 曲线化：")
                     }
 
                     C.CheckBox {
-                        text: qsTr("Enable Sigmoidization")
+                        text: qsTr("启用 S 曲线化")
                         checked: Chiaki.settings.placeboSigmoidEnabled
                         onToggled: Chiaki.settings.placeboSigmoidEnabled = checked
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Checked)")
+                        text: qsTr("（已勾选）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Sigmoid Preset:")
+                        text: qsTr("S 曲线预设：")
                         visible: Chiaki.settings.placeboSigmoidEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Custom"), qsTr("Default")]
+                        model: [qsTr("自定义"), qsTr("默认")]
                         currentIndex: Chiaki.settings.placeboSigmoidPreset
                         onActivated: index => Chiaki.settings.placeboSigmoidPreset = index
                         visible: Chiaki.settings.placeboSigmoidEnabled
@@ -597,13 +597,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Custom)")
+                        text: qsTr("（自定义）")
                         visible: Chiaki.settings.placeboSigmoidEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Sigmoid Center:")
+                        text: qsTr("S 曲线中心：")
                         visible: Chiaki.settings.placeboSigmoidEnabled && (Chiaki.settings.placeboSigmoidPreset == 0)
                     }
 
@@ -628,13 +628,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(0.75)")
+                        text: qsTr("（0.75）")
                         visible: Chiaki.settings.placeboSigmoidEnabled && (Chiaki.settings.placeboSigmoidPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Sigmoid Slope:")
+                        text: qsTr("S 曲线斜率：")
                         visible: Chiaki.settings.placeboSigmoidEnabled && (Chiaki.settings.placeboSigmoidPreset == 0)
                     }
 
@@ -659,7 +659,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(6.5)")
+                        text: qsTr("（6.5）")
                         visible: Chiaki.settings.placeboSigmoidEnabled && (Chiaki.settings.placeboSigmoidPreset == 0)
                     }
                 }
@@ -679,29 +679,29 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Color Adjustment Enabled:")
+                        text: qsTr("启用色彩调整：")
                     }
 
                     C.CheckBox {
-                        text: qsTr("Enable Color Adjustment")
+                        text: qsTr("启用色彩调整")
                         checked: Chiaki.settings.placeboColorAdjustmentEnabled
                         onToggled: Chiaki.settings.placeboColorAdjustmentEnabled = checked
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Checked)")
+                        text: qsTr("（已勾选）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Color Adjustment Preset:")
+                        text: qsTr("色彩调整预设：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Custom"), qsTr("Neutral")]
+                        model: [qsTr("自定义"), qsTr("中性")]
                         currentIndex: Chiaki.settings.placeboColorAdjustmentPreset
                         onActivated: index => Chiaki.settings.placeboColorAdjustmentPreset = index
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled
@@ -709,13 +709,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Custom)")
+                        text: qsTr("（自定义）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Brightness:")
+                        text: qsTr("亮度：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
@@ -740,13 +740,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(0.00)")
+                        text: qsTr("（0.00）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Contrast:")
+                        text: qsTr("对比度：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
@@ -771,13 +771,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(1.0)")
+                        text: qsTr("（1.0）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Saturation:")
+                        text: qsTr("饱和度：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
@@ -802,13 +802,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(1.0)")
+                        text: qsTr("（1.0）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Hue:")
+                        text: qsTr("色相：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
@@ -833,13 +833,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(0.00)")
+                        text: qsTr("（0.00）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Gamma:")
+                        text: qsTr("Gamma：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
@@ -864,13 +864,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(1.0)")
+                        text: qsTr("（1.0）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Temperature:")
+                        text: qsTr("色温：")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
 
@@ -895,7 +895,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(0.000)")
+                        text: qsTr("（0.000）")
                         visible: Chiaki.settings.placeboColorAdjustmentEnabled && (Chiaki.settings.placeboColorAdjustmentPreset == 0)
                     }
                 }
@@ -915,29 +915,29 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("HDR Peak Detection Enabled:")
+                        text: qsTr("启用 HDR 峰值检测：")
                     }
 
                     C.CheckBox {
-                        text: qsTr("Enable HDR Peak Detection")
+                        text: qsTr("启用 HDR 峰值检测")
                         checked: Chiaki.settings.placeboPeakDetectionEnabled
                         onToggled: Chiaki.settings.placeboPeakDetectionEnabled = checked
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Checked)")
+                        text: qsTr("（已勾选）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Peak Detection Preset:")
+                        text: qsTr("峰值检测预设：")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Custom"), qsTr("Default"), qsTr("High Quality")]
+                        model: [qsTr("自定义"), qsTr("默认"), qsTr("高质量")]
                         currentIndex: Chiaki.settings.placeboPeakDetectionPreset
                         onActivated: index => Chiaki.settings.placeboPeakDetectionPreset = index
                         visible: Chiaki.settings.placeboPeakDetectionEnabled
@@ -945,13 +945,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(High Quality)")
+                        text: qsTr("（高质量）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Peak Smoothing Period:")
+                        text: qsTr("峰值平滑周期：")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
@@ -976,13 +976,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(20.0)")
+                        text: qsTr("（20.0）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Scene Threshold Low:")
+                        text: qsTr("场景切换阈值下限：")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
@@ -1007,13 +1007,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(1.0)")
+                        text: qsTr("（1.0）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Scene Threshold High:")
+                        text: qsTr("场景切换阈值上限：")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
@@ -1038,13 +1038,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(3.0)")
+                        text: qsTr("（3.0）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Peak Percentile:")
+                        text: qsTr("峰值百分位：")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
@@ -1069,13 +1069,13 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(99.995)")
+                        text: qsTr("（99.995）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Black Cutoff:")
+                        text: qsTr("黑色截止：")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
@@ -1100,18 +1100,18 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(1.0)")
+                        text: qsTr("（1.0）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
 
                     Label {
                     Layout.alignment: Qt.AlignRight
-                    text: qsTr("Allow Delayed Peak:")
+                    text: qsTr("允许延迟峰值：")
                     visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }   
 
                     C.CheckBox {
-                        text: qsTr("Enable 1-Frame Delayed Peak")
+                        text: qsTr("启用 1 帧延迟峰值")
                         checked: Chiaki.settings.placeboPeakDetectionAllowDelayedPeak
                         onToggled: Chiaki.settings.placeboPeakDetectionAllowDelayedPeak = checked
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
@@ -1119,7 +1119,7 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Unchecked)")
+                        text: qsTr("（未勾选）")
                         visible: Chiaki.settings.placeboPeakDetectionEnabled && (Chiaki.settings.placeboPeakDetectionPreset == 0)
                     }
                 }
@@ -1139,29 +1139,29 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Color Mapping Enabled:")
+                        text: qsTr("启用色彩映射：")
                     }
 
                     C.CheckBox {
-                        text: qsTr("Use Color Mapping Settings")
+                        text: qsTr("使用色彩映射设置")
                         checked: Chiaki.settings.placeboColorMappingEnabled
                         onToggled: Chiaki.settings.placeboColorMappingEnabled = checked
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(Checked)")
+                        text: qsTr("（已勾选）")
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Color Mapping Preset:")
+                        text: qsTr("色彩映射预设：")
                         visible: Chiaki.settings.placeboColorMappingEnabled
                     }
 
                     C.ComboBox {
                         Layout.preferredWidth: 400
-                        model: [qsTr("Custom"), qsTr("Default"), qsTr("High Quality")]
+                        model: [qsTr("自定义"), qsTr("默认"), qsTr("高质量")]
                         currentIndex: Chiaki.settings.placeboColorMappingPreset
                         onActivated: index => Chiaki.settings.placeboColorMappingPreset = index
                         visible: Chiaki.settings.placeboColorMappingEnabled
@@ -1169,18 +1169,18 @@ DialogView {
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("(High Quality)")
+                        text: qsTr("（高质量）")
                         visible: Chiaki.settings.placeboColorMappingEnabled
                     }
 
                     Label {
                         Layout.alignment: Qt.AlignRight
-                        text: qsTr("Color Mapping Settings:")
+                        text: qsTr("色彩映射设置：")
                         visible: Chiaki.settings.placeboColorMappingEnabled && Chiaki.settings.placeboColorMappingPreset == 0
                     }
 
                     C.Button {
-                        text: qsTr("Open")
+                        text: qsTr("打开")
                         onClicked: root.showPlaceboColorMappingDialog()
                         visible: Chiaki.settings.placeboColorMappingEnabled && Chiaki.settings.placeboColorMappingPreset == 0
                         Material.roundedScale: Material.SmallScale
