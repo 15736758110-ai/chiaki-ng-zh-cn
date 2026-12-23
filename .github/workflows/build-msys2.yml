@@ -103,6 +103,14 @@ jobs:
         run: |
           ./scripts/deploy-windows-msys2.sh chiaki-ng-Win build/gui/chiaki.exe "${{ github.workspace }}/build/third-party/cpp-steam-tools" /mingw64 gui/src/qml
 
+      - name: Add Qt Chinese translations
+        run: |
+          mkdir -p chiaki-ng-Win/translations
+          for f in qtbase_zh_CN.qm qtdeclarative_zh_CN.qm qtquickcontrols2_zh_CN.qm qt_zh_CN.qm; do
+            if [ -f "/mingw64/share/qt6/translations/$f" ]; then cp "/mingw64/share/qt6/translations/$f" chiaki-ng-Win/translations/; fi
+          done
+          ls -l chiaki-ng-Win/translations || true
+
       - name: Package chiaki-ng
         run: |
           CHIAKI_VERSION_MAJOR="$(grep 'CHIAKI_VERSION_MAJOR' CMakeLists.txt | grep -Eo '[0-9]+')"
