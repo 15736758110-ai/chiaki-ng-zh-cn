@@ -15,7 +15,7 @@ jobs:
       CXX: clang-cl.exe
       VULKAN_SDK: C:\VulkanSDK\
       triplet: x64-windows
-      vcpkg_baseline: 
+      vcpkg_baseline: d3b6bd4f6f02689390053d2bbdd9ac47f35ecac0
       dep_folder: deps
       libplacebo_tag: v7.387.0
       sdl2_compat_tag: 2.32.74
