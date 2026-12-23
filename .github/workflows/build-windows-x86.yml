@@ -58,7 +58,7 @@ jobs:
       - name: Setup Qt
         uses: jurplel/install-qt-action@v4
         with:
-          aqtversion: '3.3.0'
+          aqtversion: '==3.3.0'
           version: "6.12.1"
           host: 'windows'
           target: 'desktop'
