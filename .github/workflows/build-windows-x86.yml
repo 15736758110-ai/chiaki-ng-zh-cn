@@ -120,6 +120,11 @@ jobs:
         run: |
           mkdir build
 
+      - name: Setup CMake 3.31
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: "3.31.6"
+
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
         with:
