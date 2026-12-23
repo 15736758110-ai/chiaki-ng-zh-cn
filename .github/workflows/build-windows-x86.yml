@@ -103,7 +103,14 @@ jobs:
       - name: Setup shaderc
         run: |
           $ProgressPreference = 'SilentlyContinue'
-          $url = ((Invoke-WebRequest -UseBasicParsing -Uri "https://storage.googleapis.com/shaderc/badges/build_link_windows_vs2019_release.html").Content | Select-String -Pattern 'url=(.*)"').Matches.Groups[1].Value
+          $idx = Invoke-RestMethod -Uri "https://storage.googleapis.com/storage/v1/b/shaderc/o?prefix=artifacts/prod/graphics_shader_compiler/shaderc/windows/vs2022_amd64_release_continuous/&maxResults=1000"
+          $zips = @($idx.items | Where-Object { $_.name -like "*install.zip" } | Sort-Object updated)
+          if ($zips.Count -gt 0) {
+            $url = "https://storage.googleapis.com/shaderc/" + $zips[-1].name
+          } else {
+            $url = "https://storage.googleapis.com/shaderc/artifacts/prod/graphics_shader_compiler/shaderc/windows/vs2022_amd64_release_continuous/37/20260306-140157/install.zip"
+          }
+          echo "shaderc url: $url"
           Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile .\shaderc.zip
           Expand-Archive -LiteralPath "shaderc.zip" -DestinationPath "."
           cp "./install/*" "./${{ env.dep_folder }}" -Force -Recurse
