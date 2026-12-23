@@ -190,9 +190,9 @@ jobs:
           $fb = "${{ github.workspace }}\${{ env.dep_folder }}\bin"
           foreach ($n in @("SDL2.dll","SDL3.dll","swresample-*.dll","avcodec-*.dll","avutil-*.dll","avformat-*.dll","libplacebo-*.dll","shaderc_shared.dll","spirv-cross-c-shared.dll")) { Copy-IfExists "$fb\$n" "chiaki-ng-Win" }
           windeployqt.exe --no-translations --qmldir=gui\src\qml --release chiaki-ng-Win\chiaki.exe
-          Write-Host "==== chiaki.exe 依赖的 DLL ===="
+          Write-Host "==== chiaki.exe dependent DLLs ===="
           dumpbin /dependents chiaki-ng-Win\chiaki.exe
-          Write-Host "==== 包内文件 ===="
+          Write-Host "==== package contents ===="
           Get-ChildItem chiaki-ng-Win | Select-Object Name,Length | Format-Table -AutoSize
 
       - name: Add Qt Chinese translations
